@@ -224,44 +224,16 @@ section.content{
 
 /* VIDEO */
 
-.featured-video{
-  margin-top:32px;
-  text-align:center
-}
-
-.featured-video h3{
-  margin:0 0 18px;
-  letter-spacing:.07em
-}
-
-.featured-video iframe{
-  display:block;
-  width:100%;
-  aspect-ratio:16/9;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:#080707
-}
-
-.video-placeholder{
-  min-height:260px;
-  aspect-ratio:16/9;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:30px;
-  border:1px solid var(--line);
-  background:linear-gradient(155deg,#211715,#080707);
-  border-radius:8px
-}
-
-.video-placeholder p{
-  color:var(--muted);
-  max-width:500px
-}
-
-.featured-video .btn{margin-top:20px}
+ .featured-video{margin-top:32px;text-align:center}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.video-card{display:flex;flex-direction:column;min-width:0}
+.video-card h3{margin:0 0 8px;letter-spacing:.07em}
+.video-description{color:var(--muted);margin:0 0 18px;flex:1}
+.video-container iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;background:#080707}
+.video-placeholder{aspect-ratio:16/9;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;border:1px solid var(--line);background:linear-gradient(155deg,#211715,#080707);border-radius:8px}
+.video-placeholder p{color:var(--muted);font-size:.88rem;max-width:380px;margin:0 0 12px}
+.featured-video > .btn{margin-top:24px}
+@media(max-width:720px){.video-grid{grid-template-columns:1fr}}
 
 /* ABOUT AND PRIVACY */
 
@@ -686,34 +658,29 @@ Commercial use and redistribution require permission.
 <p class="intro">Watch LEIDFEUER on YouTube.</p>
 
 <div class="featured-video">
-
-<h3>FEATURED VIDEO</h3>
-
-<div id="video-container">
-
+<div class="video-grid">
+<article class="video-card">
+<h3>WORK IT RIGHT</h3>
+<p class="video-description">Raw blues-rock, dirty boogie and full-throttle rock 'n' roll.</p>
+<div class="video-container">
 <div class="video-placeholder">
-
-<h3>LEIDFEUER ON YOUTUBE</h3>
-
-<p>
-Loading this video connects your browser to YouTube.
-YouTube may process information about your device
-and use cookies or similar technologies.
-</p>
-
-<button class="btn" id="load-video" type="button">
-LOAD VIDEO ▶
-</button>
-
+<p>Loading this video connects your browser to YouTube. YouTube may process information about your device and use cookies or similar technologies.</p>
+<button class="btn load-video" type="button" data-video-id="wGeH7p55wUA" data-video-title="Work It Right">LOAD VIDEO ▶</button>
 </div>
 </div>
-
-<a class="btn secondary"
-href="https://www.youtube.com/@Leidfeuer"
-target="_blank" rel="noopener noreferrer">
-VISIT YOUTUBE
-</a>
-
+</article>
+<article class="video-card">
+<h3>CARRY IT ALONG</h3>
+<p class="video-description">Country blues, open highways and life behind the wheel. Featuring the man behind LEIDFEUER.</p>
+<div class="video-container">
+<div class="video-placeholder">
+<p>Loading this video connects your browser to YouTube. YouTube may process information about your device and use cookies or similar technologies.</p>
+<button class="btn load-video" type="button" data-video-id="IqWQKeRCNUU" data-video-title="Carry It Along">LOAD VIDEO ▶</button>
+</div>
+</div>
+</article>
+</div>
+<a class="btn secondary" href="https://www.youtube.com/@Leidfeuer" target="_blank" rel="noopener noreferrer">VISIT YOUTUBE</a>
 </div>
 </div>
 </section>
@@ -952,8 +919,8 @@ These services have their own privacy policies.
 </p>
 
 <p>
-The embedded YouTube video is loaded only when you
-choose to activate it. Loading the video connects
+Each embedded YouTube video is loaded only when you
+choose to activate it. Loading a video connects
 your browser to YouTube, which may process personal
 data and use cookies or similar technologies.
 </p>
@@ -1370,32 +1337,20 @@ document.querySelectorAll('.download-link')
 
 /* LOAD YOUTUBE ONLY ON REQUEST */
 
-document.getElementById('load-video')
-.addEventListener('click',function(){
-
-  const frame = document.createElement('iframe');
-
-  frame.src =
-  'https://www.youtube-nocookie.com/embed/wGeH7p55wUA';
-
-  frame.title = 'LEIDFEUER Featured Video';
-
-  frame.allow =
-  'accelerometer; autoplay; clipboard-write; ' +
-  'encrypted-media; gyroscope; picture-in-picture; web-share';
-
-  frame.referrerPolicy =
-  'strict-origin-when-cross-origin';
-
-  frame.allowFullscreen = true;
-
-  document.getElementById('video-container')
-  .replaceChildren(frame);
-
-  trackEvent('youtube_video_load',{
-    video_id:'wGeH7p55wUA'
+document.querySelectorAll('.load-video').forEach(function(button){
+  button.addEventListener('click',function(){
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.videoId;
+    frame.title = 'LEIDFEUER – ' + button.dataset.videoTitle;
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    button.closest('.video-container').replaceChildren(frame);
+    trackEvent('youtube_video_load',{
+      video_id:button.dataset.videoId,
+      video_title:button.dataset.videoTitle
+    });
   });
-
 });
 
 </script>
