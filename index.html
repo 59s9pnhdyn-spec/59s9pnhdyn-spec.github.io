@@ -757,6 +757,7 @@ Real guitar. Real ideas. Virtual band. LEIDFEUER.
 </div>
 </section>
 
+
 <!-- CONTACT -->
 
 <section class="content" id="contact">
@@ -771,19 +772,34 @@ Questions, feedback or music-related inquiries?
 Feel free to get in touch directly.
 </p>
 
-<p>
-<a class="contact-link"
-href="mailto:leidfeuer@proton.me">
+<p class="contact-link">
 leidfeuer@proton.me
-</a>
 </p>
+
+<div style="display:flex;gap:12px;flex-wrap:wrap">
 
 <a class="btn" href="mailto:leidfeuer@proton.me">
 SEND AN EMAIL ↗
 </a>
 
+<button class="btn secondary" type="button"
+onclick="navigator.clipboard.writeText('leidfeuer@proton.me')
+.then(() => {
+  this.textContent = 'EMAIL COPIED ✓';
+  setTimeout(() => {
+    this.textContent = 'COPY EMAIL ADDRESS';
+  }, 3000);
+})
+.catch(() => {
+  alert('Please copy the displayed email address manually.');
+});">
+COPY EMAIL ADDRESS
+</button>
+
+</div>
 </div>
 </section>
+
 
 <!-- PRIVACY POLICY -->
 
