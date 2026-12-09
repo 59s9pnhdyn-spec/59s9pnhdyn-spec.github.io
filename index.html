@@ -223,118 +223,15 @@ section.content{
 }
 
 
-<!-- WORK IN PROGRESS -->
+/* WORK IN PROGRESS */
+.studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start;margin-top:34px}
+.studio-image{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.studio-copy{min-width:0}
+.studio-copy h3{font-size:2rem;line-height:1.2;margin:12px 0 24px}
+.studio-copy p{color:var(--muted)}
+.studio-copy audio{display:block;width:100%;height:44px;margin:24px 0 12px}
+@media(max-width:720px){.studio-grid{grid-template-columns:1fr;gap:24px}}
 
-<section class="content" id="studio">
-<div class="wrap">
-
-<div class="section-label">BEHIND THE MUSIC</div>
-
-<h2>WORK IN PROGRESS</h2>
-
-<p class="intro">
-Inside the studio. Follow the development of upcoming
-LEIDFEUER songs, from the first demo to the finished recording.
-</p>
-
-<div class="studio-grid" style="align-items:start;">
-
-<img class="studio-image"
-src="images/work-in-progress.png"
-alt="AI-assisted illustration of the LEIDFEUER recording studio"
-loading="lazy">
-
-<div class="studio-copy">
-
-<h3>Clock Me Out</h3>
-
-<!-- STAGE 1 -->
-
-<div class="section-label">
-STAGE 1 — ORIGINAL REAPER DEMO
-</div>
-
-<p>
-This is the original studio demo, arranged and produced
-in REAPER using MIDI and virtual instruments.
-A virtual choir serves as a guide for the future
-lead vocals.
-</p>
-
-<p>
-No Suno-generated audio has been used in this version.
-This is where the song begins.
-</p>
-
-<audio controls
-controlslist="nodownload"
-preload="none"
-data-track="Clock Me Out - Original REAPER Demo"
-aria-label="Play Clock Me Out original REAPER demo">
-
-<source
-src="music/clock-me-out-studio-demo.mp3"
-type="audio/mpeg">
-
-Your browser does not support audio playback.
-</audio>
-
-<div class="track-info">
-December 9, 2026 • Original instrumental demo
-</div>
-
-<!-- STAGE 2 -->
-
-<div style="border-top:1px solid var(--line);
-margin:28px 0;padding-top:24px;">
-
-<div class="section-label">
-STAGE 2 — VIRTUAL SESSION BAND
-</div>
-
-<p>
-The original REAPER demo is now developed further
-using Suno as a virtual session band, adding lead
-vocals and a more organic instrumental performance.
-</p>
-
-<p>
-The original arrangement, riffs, chord progressions
-and vocal melody serve as the musical foundation
-for this AI-assisted studio version.
-</p>
-
-<audio controls
-controlslist="nodownload"
-preload="none"
-data-track="Clock Me Out - Studio Demo with Vocals"
-aria-label="Play Clock Me Out studio demo with vocals">
-
-<source
-src="music/clock-me-out-vocals-studio-demo.mp3"
-type="audio/mpeg">
-
-Your browser does not support audio playback.
-</audio>
-
-<div class="track-info">
-December 9, 2026 • Studio demo with vocals
-</div>
-
-</div>
-
-<p>
-Both recordings are works in progress.
-Arrangement, vocals, mix and mastering may change
-before the official release.
-</p>
-
-<strong>Real guitar. Real ideas. Virtual band.</strong>
-
-</div>
-</div>
-</div>
-</section>
 
 
 
@@ -764,25 +661,113 @@ Commercial use and redistribution require permission.
 </section>
 
 <!-- WORK IN PROGRESS -->
+
 <section class="content" id="studio">
 <div class="wrap">
+
 <div class="section-label">BEHIND THE MUSIC</div>
+
 <h2>WORK IN PROGRESS</h2>
-<p class="intro">Inside the studio. Follow the development of upcoming LEIDFEUER songs, from the first demo to the finished recording.</p>
-<div class="studio-grid">
-<img class="studio-image" src="images/work-in-progress.png" alt="AI-assisted illustration of the LEIDFEUER recording studio" loading="lazy">
+
+<p class="intro">
+Inside the studio. Follow the development of upcoming
+LEIDFEUER songs, from the first demo to the finished recording.
+</p>
+
+<div class="studio-grid" style="align-items:start;">
+
+<img class="studio-image"
+src="images/work-in-progress.png"
+alt="AI-assisted illustration of the LEIDFEUER recording studio"
+loading="lazy">
+
 <div class="studio-copy">
-<div class="section-label">STAGE 1 — ORIGINAL REAPER DEMO</div>
+
 <h3>Clock Me Out</h3>
-<p>This is the original studio demo, arranged and produced in REAPER using MIDI and virtual instruments. A virtual choir serves as a guide for the future lead vocals.</p>
-<p>No Suno-generated audio has been used in this version. This is where the song begins.</p>
-<audio controls preload="none" data-track="Clock Me Out - Original REAPER Demo" aria-label="Play Clock Me Out original REAPER demo">
-<source src="music/clock-me-out-studio-demo.mp3" type="audio/mpeg">
+
+<!-- STAGE 1 -->
+
+<div class="section-label">
+STAGE 1 — ORIGINAL REAPER DEMO
+</div>
+
+<p>
+This is the original studio demo, arranged and produced
+in REAPER using MIDI and virtual instruments.
+A virtual choir serves as a guide for the future
+lead vocals.
+</p>
+
+<p>
+No Suno-generated audio has been used in this version.
+This is where the song begins.
+</p>
+
+<audio controls
+controlslist="nodownload"
+preload="none"
+data-track="Clock Me Out - Original REAPER Demo"
+aria-label="Play Clock Me Out original REAPER demo">
+
+<source
+src="music/clock-me-out-studio-demo.mp3"
+type="audio/mpeg">
+
 Your browser does not support audio playback.
 </audio>
-<div class="track-info">December 9, 2026 • Unreleased studio demo</div>
-<p>Arrangement, vocals, mix and mastering may change before release.</p>
+
+<div class="track-info">
+December 9, 2026 • Original instrumental demo
+</div>
+
+<!-- STAGE 2 -->
+
+<div style="border-top:1px solid var(--line);
+margin:28px 0;padding-top:24px;">
+
+<div class="section-label">
+STAGE 2 — SUNO VIRTUAL SESSION BAND
+</div>
+
+<p>
+The original REAPER demo is now developed further
+using Suno as a virtual session band, adding lead
+vocals and a more organic instrumental performance.
+</p>
+
+<p>
+The original arrangement, riffs, chord progressions
+and vocal melody serve as the musical foundation
+for this AI-assisted studio version.
+</p>
+
+<audio controls
+controlslist="nodownload"
+preload="none"
+data-track="Clock Me Out - Suno Studio Demo with Vocals"
+aria-label="Play Clock Me Out studio demo with vocals">
+
+<source
+src="music/clock-me-out-vocals-studio-demo.mp3"
+type="audio/mpeg">
+
+Your browser does not support audio playback.
+</audio>
+
+<div class="track-info">
+December 9, 2026 • AI-assisted studio demo with vocals
+</div>
+
+</div>
+
+<p>
+Both recordings are works in progress.
+Arrangement, vocals, mix and mastering may change
+before the official release.
+</p>
+
 <strong>Real guitar. Real ideas. Virtual band.</strong>
+
 </div>
 </div>
 </div>
