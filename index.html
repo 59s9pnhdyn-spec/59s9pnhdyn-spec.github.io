@@ -222,6 +222,15 @@ section.content{
   margin-top:26px
 }
 
+/* WORK IN PROGRESS */
+.studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:32px}
+.studio-image{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.studio-copy{min-width:0}
+.studio-copy h3{font-size:2rem;margin:8px 0}
+.studio-copy p{color:var(--muted)}
+.studio-copy audio{width:100%;height:44px;margin-top:16px}
+@media(max-width:720px){.studio-grid{grid-template-columns:1fr;gap:22px}}
+
 /* VIDEO */
 
  .featured-video{margin-top:32px;text-align:center}
@@ -392,6 +401,7 @@ LEID<span>FEUER</span>
 <a href="#home">HOME</a>
 <a href="#music">MUSIC</a>
 <a href="#downloads">DOWNLOADS</a>
+<a href="#studio">WORK IN PROGRESS</a>
 <a href="#videos">VIDEOS</a>
 <a href="#about">ABOUT</a>
 <a href="#contact">CONTACT</a>
@@ -643,6 +653,31 @@ Free for personal listening. All rights reserved.
 Commercial use and redistribution require permission.
 </p>
 
+</div>
+</section>
+
+<!-- WORK IN PROGRESS -->
+<section class="content" id="studio">
+<div class="wrap">
+<div class="section-label">BEHIND THE MUSIC</div>
+<h2>WORK IN PROGRESS</h2>
+<p class="intro">Inside the studio. Follow the development of upcoming LEIDFEUER songs, from the first demo to the finished recording.</p>
+<div class="studio-grid">
+<img class="studio-image" src="images/work-in-progress.png" alt="AI-assisted illustration of the LEIDFEUER recording studio" loading="lazy">
+<div class="studio-copy">
+<div class="section-label">STAGE 1 — ORIGINAL REAPER DEMO</div>
+<h3>Clock Me Out</h3>
+<p>This is the original studio demo, arranged and produced in REAPER using MIDI and virtual instruments. A virtual choir serves as a guide for the future lead vocals.</p>
+<p>No Suno-generated audio has been used in this version. This is where the song begins.</p>
+<audio controls preload="none" data-track="Clock Me Out - Original REAPER Demo" aria-label="Play Clock Me Out original REAPER demo">
+<source src="music/clock-me-out-studio-demo.mp3" type="audio/mpeg">
+Your browser does not support audio playback.
+</audio>
+<div class="track-info">December 9, 2026 • Unreleased studio demo</div>
+<p>Arrangement, vocals, mix and mastering may change before release.</p>
+<strong>Real guitar. Real ideas. Virtual band.</strong>
+</div>
+</div>
 </div>
 </section>
 
